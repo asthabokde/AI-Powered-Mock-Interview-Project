@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder - Final Round AI</title>
+    <link rel="stylesheet" href="resume.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sparkles Effect -->
+    <div class="sparkles"></div>
+
+    <!-- Header -->
+    <header class="resume-header">
+    <div class="header-content">
+        <div class="header-actions">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+    </header>
+<!-- ...existing code... -->
+<header class="resume-header">
+    <div class="header-content">
+        <div class="header-actions">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</header>
+<!-- ...existing code... -->
+    <!-- Main Content -->
+    <div class="resume-container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Step 1 of 6</div>
+        </div>
+
+        <!-- Save Progress Section -->
+        <div class="save-section" id="saveSection" style="display: none;">
+            <button class="save-btn" onclick="saveProgress()">
+                <i class="fas fa-save"></i> Save Progress
+            </button>
+            <button class="load-btn" onclick="loadProgress()">
+                <i class="fas fa-folder-open"></i> Load Saved Resume
+            </button>
+        </div>
+
+        <!-- Step 1: Basic Information -->
+        <div class="step-container active" id="step1">
+            <div class="step-header">
+                <h2>Basic Information</h2>
+                <p>Let's start with your personal details</p>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="City, State/Country">
+                </div>
+                <div class="form-group full-width">
+                    <label for="summary">Professional Summary</label>
+                    <textarea id="summary" rows="4" placeholder="Write a brief professional summary about yourself"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Template Selection -->
+        <div class="step-container" id="step2">
+            <div class="step-header">
+                <h2>Choose Your Template</h2>
+                <p>Select a resume template that matches your style</p>
+            </div>
+            <div class="template-selection">
+                <div class="template-option" data-template="modern">
+                    <div class="template-preview modern-preview">
+                        <div class="preview-header">
+                            <h3>John Doe</h3>
+                            <p>Software Engineer</p>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-section">
+                                <h4>Experience</h4>
+                                <p>Senior Developer at Tech Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h4>Modern Template</h4>
+                        <p>Clean, professional design with modern typography</p>
+                        <button class="select-template-btn" onclick="selectTemplate('modern')">Select</button>
+                    </div>
+                </div>
+
+                <div class="template-option" data-template="classic">
+                    <div class="template-preview classic-preview">
+                        <div class="preview-header">
+                            <h3>John Doe</h3>
+                            <p>Software Engineer</p>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-section">
+                                <h4>Experience</h4>
+                                <p>Senior Developer at Tech Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h4>Classic Template</h4>
+                        <p>Traditional layout with clear sections</p>
+                        <button class="select-template-btn" onclick="selectTemplate('classic')">Select</button>
+                    </div>
+                </div>
+
+                <div class="template-option" data-template="creative">
+                    <div class="template-preview creative-preview">
+                        <div class="preview-header">
+                            <h3>John Doe</h3>
+                            <p>Software Engineer</p>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-section">
+                                <h4>Experience</h4>
+                                <p>Senior Developer at Tech Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h4>Creative Template</h4>
+                        <p>Unique design with visual elements</p>
+                        <button class="select-template-btn" onclick="selectTemplate('creative')">Select</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Work Experience -->
+        <div class="step-container" id="step3">
+            <div class="step-header">
+                <h2>Work Experience</h2>
+                <p>Add your professional experience</p>
+            </div>
+            <div class="experience-section" id="experienceSection">
+                <div class="experience-item" data-index="0">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="jobTitle0">Job Title *</label>
+                            <input type="text" id="jobTitle0" placeholder="e.g., Software Engineer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company0">Company *</label>
+                            <input type="text" id="company0" placeholder="e.g., Google" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="startDate0">Start Date *</label>
+                            <input type="month" id="startDate0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate0">End Date</label>
+                            <input type="month" id="endDate0">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>
+                                <input type="checkbox" id="currentJob0" onchange="toggleEndDate(0)"> Current Job
+                            </label>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="jobDescription0">Job Description *</label>
+                            <textarea id="jobDescription0" rows="4" placeholder="Describe your responsibilities and achievements" required></textarea>
+                        </div>
+                    </div>
+                    <button class="remove-btn" onclick="removeExperience(0)" style="display: none;">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                </div>
+            </div>
+            <button class="add-experience-btn" onclick="addExperience()">
+                <i class="fas fa-plus"></i> Add Another Experience
+            </button>
+            
+            <div class="skip-section">
+                <button class="skip-btn" onclick="skipWorkExperience()">
+                    <i class="fas fa-forward"></i> Skip Work Experience
+                </button>
+                <p class="skip-note">You can add work experience later from the preview page</p>
+            </div>
+        </div>
+
+        <!-- Step 4: Education -->
+        <div class="step-container" id="step4">
+            <div class="step-header">
+                <h2>Education</h2>
+                <p>Add your educational background</p>
+            </div>
+            <div class="education-section" id="educationSection">
+                <div class="education-item" data-index="0">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="degree0">Degree *</label>
+                            <input type="text" id="degree0" placeholder="e.g., Bachelor of Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="institution0">Institution *</label>
+                            <input type="text" id="institution0" placeholder="e.g., University of Technology" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gradYear0">Graduation Year *</label>
+                            <input type="number" id="gradYear0" placeholder="2023" min="1950" max="2030" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gpa0">GPA (Optional)</label>
+                            <input type="text" id="gpa0" placeholder="e.g., 3.8/4.0">
+                        </div>
+                    </div>
+                    <button class="remove-btn" onclick="removeEducation(0)" style="display: none;">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                </div>
+            </div>
+            <button class="add-education-btn" onclick="addEducation()">
+                <i class="fas fa-plus"></i> Add Another Education
+            </button>
+        </div>
+
+        <!-- Step 5: Skills -->
+        <div class="step-container" id="step5">
+            <div class="step-header">
+                <h2>Skills</h2>
+                <p>Add your technical and soft skills</p>
+            </div>
+            <div class="skills-section">
+                <div class="skill-input-group">
+                    <input type="text" id="skillInput" placeholder="Enter a skill (e.g., JavaScript)">
+                    <button onclick="addSkill()">Add</button>
+                </div>
+                <div class="skill-tags" id="skillTags"></div>
+                <div class="ai-skill-suggestion">
+                    <button class="ai-suggest-btn" onclick="suggestSkills()">
+                        <i class="fas fa-magic"></i> AI Skill Suggestions
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6: Resume Preview -->
+        <div class="step-container" id="step6">
+            <div class="step-header">
+                <h2>Resume Preview</h2>
+                <p>Review and enhance your resume</p>
+            </div>
+            <div class="preview-container">
+                <div class="resume-preview" id="resumePreview">
+                    <!-- Resume content will be generated here -->
+                </div>
+                <div class="preview-actions">
+                    <button class="edit-btn" onclick="editResume()">
+                        <i class="fas fa-edit"></i> Edit Resume
+                    </button>
+                    <button class="generate-btn" onclick="generateResume()">
+                        <i class="fas fa-magic"></i> AI Enhance
+                    </button>
+                    <button class="download-btn" onclick="downloadResume()">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation-buttons">
+            <button class="nav-btn prev-btn" onclick="previousStep()" disabled>
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button class="nav-btn next-btn" onclick="nextStep()">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- AI Enhancement Modal -->
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>AI Resume Enhancement</h3>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-options">
+                <div class="option-item">
+                    <input type="checkbox" id="enhanceSummary" checked>
+                    <label for="enhanceSummary">Generate Professional Summary</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="enhanceBullets" checked>
+                    <label for="enhanceBullets">Improve Bullet Points</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="enhanceSkills" checked>
+                    <label for="enhanceSkills">Recommend Skills</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="enhanceSentences" checked>
+                    <label for="enhanceSentences">Rewrite Sentences</label>
+                </div>
+            </div>
+            <div class="ai-loading" id="aiLoading" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI is enhancing your resume...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+                <button class="enhance-btn" onclick="enhanceResume()">
+                    <i class="fas fa-magic"></i> Enhance Resume
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="resume.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* Reset & base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0f3c, #3b0a54, #8e2de2, #cc2b5e);
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sparkles overlay (enhanced for 40% sparkle effect) */
+body::before,
+body::after,
+body::marker {
+  content: "";
+  position: absolute;
+  width: 250%;
+  height: 250%;
+  top: -75%;
+  left: -75%;
+  background-image: radial-gradient(white 0.8px, transparent 0.8px);
+  background-size: 20px 20px; /* More density */
+  opacity: 0.35; /* Balanced for 40% coverage */
+  animation: sparkleMove 30s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  animation-direction: reverse;
+  opacity: 0.25;
+}
+
+body::marker {
+  animation-direction: alternate;
+  opacity: 0.15;
+}
+
+/* Sparkle animation */
+@keyframes sparkleMove {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(40%, 40%) rotate(360deg);
+  }
+}
+
+/* Glassmorphic form container */
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2rem;
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 90%;
+  max-width: 400px;
+  z-index: 1;
+}
+
+/* Form heading */
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+/* Form layout */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+label {
+  margin-bottom: 0.5rem;
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+/* Input fields */
+input {
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #7f8ea3;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+input::placeholder {
+  color: #d4d4d4;
+}
+
+input:focus {
+  outline: none;
+  border-color: #cc2b5e;
+  box-shadow: 0 0 0 2px rgba(204, 43, 94, 0.4);
+}
+
+/* Submit Button */
+button {
+  padding: 0.75rem;
+  background: linear-gradient(90deg, #cc2b5e, #8e2de2);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #a11e48, #5f0cb3);
+}
+
+/* Bottom text */
+p {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #f1f5f9;
+}
+
+/* Links */
+a {
+  color: #f472b6;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Hide elements if needed */
+.hidden {
+  display: none;
+}
+
+
+/* Responsive styles for smartphones */
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .container {
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .form-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  label {
+    font-size: 0.95rem;
+  }
+
+  input {
+    padding: 0.65rem;
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 0.65rem;
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+  }
+
+  a {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,168 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0f3c, #3b0a54, #8e2de2, #cc2b5e);
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: white;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2rem 3rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border: none;
+  width: 90vw;
+  height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1, h2 {
+  margin-bottom: 1rem;
+}
+
+.skills-container,
+.duration-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.skill-box,
+.duration-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.6rem 2rem;
+  min-width: 200px;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skill-box:hover,
+.duration-box:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.divider {
+  width: 80%;
+  height: 2px;
+  background: #ffffff55;
+  margin: 2rem auto 1.5rem auto;
+  border-radius: 2px;
+  border: none;
+}
+
+button {
+  position: relative;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 40px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.1)
+  );
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+  z-index: -1;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  background: #fff;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ffffff88;
+}@media (max-width: 480px) {
+  body {
+    overflow: auto;
+    padding: 1rem;
+  }
+
+  .container {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: 1.2rem;
+    border-radius: 16px;
+    overflow-y: visible;
+  }
+
+  h1, h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .skills-container, .duration-container {
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .skill-box, .duration-box {
+    min-width: 120px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .divider {
+    margin: 1.5rem auto 1rem auto;
+    width: 70%;
+  }
+
+  button {
+    font-size: 0.85rem;
+    padding: 0.75rem 2rem;
+    margin-top: 1rem;
+  }
+}

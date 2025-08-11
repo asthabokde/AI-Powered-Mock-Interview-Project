@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mock Interview</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .interview-container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 32px; text-align: center; }
+    .question { font-size: 1.3rem; margin-bottom: 24px; color: #222; }
+    .controls { margin: 20px 0; }
+    .feedback { margin: 20px 0; font-size: 1.1rem; }
+    .btn { padding: 10px 24px; border-radius: 8px; border: none; background: #1e90ff; color: #fff; font-weight: 600; margin: 0 8px; cursor: pointer; }
+    .btn:disabled { background: #aaa; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="interview-container">
+    <div class="question" id="question">Loading question...</div>
+    <div class="controls">
+      <button class="btn" id="tts-btn">🔊 Listen</button>
+      <button class="btn" id="record-btn">🎤 Record</button>
+      <button class="btn" id="stop-btn" disabled>⏹️ Stop</button>
+      <button class="btn" id="submit-btn" disabled>Submit</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn" id="next-btn" style="display:none;">Next Question</button>
+  </div>
+  <script src="interview.js"></script>
+</body>
+</html>
